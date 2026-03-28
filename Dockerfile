@@ -19,7 +19,8 @@ RUN dnf install -y \
 COPY requirements.txt ${LAMBDA_TASK_ROOT}
 RUN pip install -r requirements.txt
 
-# Install Playwright browsers
+# Install Playwright browsers to a fixed path
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/playwright
 RUN playwright install chromium
 
 # Copy function code
