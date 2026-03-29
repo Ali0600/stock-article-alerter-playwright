@@ -17,6 +17,10 @@ build/
 .vscode/
 .idea/
 
+# AWS
+trust-policy.json
+out.json
+
 # OS
 .DS_Store
 Thumbs.db

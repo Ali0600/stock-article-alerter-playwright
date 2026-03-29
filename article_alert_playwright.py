@@ -7,6 +7,21 @@ import time
 KEYWORD = os.environ['KEYWORD']
 URL = os.environ['URL']
 URL_SHORT = os.environ['URL_SHORT']
+EMAIL_PASSWORD = os.environ['EMAIL_PASSWORD']
+EMAIL_FROM = os.environ['EMAIL_FROM']
+EMAIL_TO = os.environ['EMAIL_TO']
+
+
+def send_email(subject, body):
+    msg = EmailMessage()
+    msg['Subject'] = subject
+    msg['From'] = EMAIL_FROM
+    msg['To'] = EMAIL_TO
+    msg.set_content(body)
+
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465) as smtp:
+        smtp.login(EMAIL_FROM, EMAIL_PASSWORD)
+        smtp.send_message(msg)
 
 
 def lambda_handler(event=None, context=None):
@@ -53,12 +68,12 @@ def lambda_handler(event=None, context=None):
 
             if KEYWORD.lower() in title.lower():
                 print("Keyword found in title, sending email...")
-                # send_email(f"New Article Alert: {title}", f"Check out the article here: {link}")
+                send_email(f"New Article Alert: {title}", f"Check out the article here: {link}")
 
             return {"title": title, "link": link}
     except Exception as e:
         print(f"[ERROR] Failed to get article info: {e}")
-        # send_email("Error in Article Alert", f"An error occurred: {e}")
+        send_email("Error in Article Alert", f"An error occurred: {e}")
         return {"error": str(e)}
 
 
