@@ -45,9 +45,3 @@ The ECR repository, the Lambda function, its IAM role, its environment variables
 - `Dockerfile` — starts from `public.ecr.aws/lambda/python:3.13`, installs the system libraries Chromium needs, installs Playwright and Chromium into `/opt/playwright`, and sets the handler.
 - `deploy.ps1` — build, push and update script for Windows PowerShell.
 - `requirements.txt` — one dependency: `playwright`.
-
-## Experience Gained
-
-- Ran headless Chromium inside AWS Lambda from a container image, adding 10 system libraries to the Python 3.13 Lambda base image and pinning the browser to a fixed path.
-- Wrote a 7-step PowerShell deploy (build, tag, ECR login, push, update function code, wait, invoke) that stops on a failed build, login or push.
-- Set a 60-second page-load timeout and a 5-second render wait, and routed both keyword hits and errors to email so a failure cannot go unnoticed.
